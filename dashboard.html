@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Crowd Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 40px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+        }
+        form {
+            margin: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .count {
+            font-size: 22px;
+            color: #333;
+            margin-top: 20px;
+        }
+        .logout {
+            background-color: #dc3545;
+        }
+        .logout:hover {
+            background-color: #a71d2a;
+        }
+        .alert-box {
+            display: inline-block;
+            padding: 15px 25px;
+            background-color: #ffcccc;
+            color: #a94442;
+            border: 1px solid #f5c6cb;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-weight: bold;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <h2>Welcome, {{ username }}</h2>
+
+    <!-- Show Crowd Count Button -->
+    <form method="POST" action="/get_count">
+        <button type="submit">Show Crowd Count</button>
+    </form>
+
+    <!-- Display Count -->
+    {% if count is defined %}
+        <p class="count">People Count: <strong>{{ count }}</strong></p>
+    {% endif %}
+
+    <!-- Styled Alert Box (No JavaScript) -->
+    {% if alert is defined %}
+        <div class="alert-box">
+            ⚠️ {{ alert }}
+        </div>
+    {% endif %}
+
+   
+</body>
+</html>
