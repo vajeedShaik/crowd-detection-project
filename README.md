@@ -137,14 +137,3 @@ License
 
 This project is developed for educational and research purposes.
 
-I created a complete professional README.md for your Crowd Detection and Alert System project. It includes:
-
-Project overview
-Features
-Technologies used
-Installation steps
-Folder structure
-Applications
-Future enhancements
-Conclusion
-Author section
